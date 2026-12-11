@@ -23,12 +23,12 @@
   "redirects": [
     {
       "source": "/steady",
-      "destination": "https://steady-theta-roan.vercel.app/",
+      "destination": "https://steady.shipitstudio.co.uk/",
       "permanent": false
     },
     {
       "source": "/steady/:path*",
-      "destination": "https://steady-theta-roan.vercel.app/:path*",
+      "destination": "https://steady.shipitstudio.co.uk/:path*",
       "permanent": false
     }
   ],
