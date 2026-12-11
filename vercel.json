@@ -25,6 +25,11 @@
       "source": "/steady",
       "destination": "https://steady-theta-roan.vercel.app/",
       "permanent": false
+    },
+    {
+      "source": "/steady/:path*",
+      "destination": "https://steady-theta-roan.vercel.app/:path*",
+      "permanent": false
     }
   ],
   "rewrites": [
