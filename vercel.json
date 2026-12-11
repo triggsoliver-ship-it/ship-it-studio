@@ -20,14 +20,17 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/steady",
+      "destination": "https://steady-theta-roan.vercel.app/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/market-gap-report",
       "destination": "https://market-gap-report.vercel.app/"
-    },
-    {
-      "source": "/steady",
-      "destination": "https://steady-daily-ashy.vercel.app/"
     }
   ]
 }
