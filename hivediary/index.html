@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hive Diary: Beekeeping Log for iPhone — Ship It Studio</title>
+<meta name="description" content="Hive Diary is an iPhone and iPad record book for hobby beekeepers: inspections, a due list, honey harvests and a queen record. Free for up to 2 hives." />
+<link rel="canonical" href="https://shipitstudio.co.uk/hivediary" />
+<meta property="og:title" content="Hive Diary: Beekeeping Log" />
+<meta property="og:description" content="Write up each hive inspection in a minute and tally your honey." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://shipitstudio.co.uk/hivediary" />
+<meta property="og:image" content="https://shipitstudio.co.uk/assets/apps/hive-diary-512.png" />
+<meta property="og:image:width" content="512" />
+<meta property="og:image:height" content="512" />
+<meta property="og:image:alt" content="Hive Diary app icon" />
+<meta property="og:site_name" content="Ship It Studio" />
+<meta property="og:locale" content="en_GB" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Hive Diary: Beekeeping Log" />
+<meta name="twitter:description" content="Write up each hive inspection in a minute and tally your honey." />
+<meta name="twitter:image" content="https://shipitstudio.co.uk/assets/apps/hive-diary-512.png" />
+<meta name="theme-color" content="#07090a" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" />
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="/assets/css/style.css" />
+<script src="/assets/js/main.js" defer></script>
+<style>
+:root{--tone-a:rgba(239,176,53,.2);--tone-b:rgba(239,176,53,.5);--tint:#f7cf7a}
+.app-hero{padding:128px 0 60px;background:radial-gradient(860px 500px at 12% 0%,var(--tone-a),transparent 62%)}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:14.5px;font-weight:500;padding:8px 0;margin-bottom:26px}
+.back:hover{color:#fff}
+.app-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:72px;align-items:center}
+.app-art{position:relative;padding:0 36px 0 0}
+.app-art::before{content:"";position:absolute;inset:-18% -8% -18% -26%;background:radial-gradient(closest-side,var(--tone-b),transparent);filter:blur(30px);opacity:.75;pointer-events:none}
+.app-icon{position:relative;width:clamp(220px,24vw,300px);height:auto;aspect-ratio:1;border-radius:22.5%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 90px -30px rgba(0,0,0,.9)}
+.app-hero .eyebrow{margin-bottom:14px}
+.app-hero h1{font-size:clamp(46px,6.6vw,92px);max-width:none;line-height:.98}
+.app-sub{font-size:clamp(20px,2.2vw,26px);color:#f5f6f8;margin-top:18px;max-width:32ch;line-height:1.3;font-weight:600;letter-spacing:-.02em}
+.app-hero .lead{max-width:56ch;margin:26px 0 32px}
+.app-hero .hero-note{max-width:58ch;line-height:1.5}
+.app-sec{padding:84px 0;scroll-margin-top:60px}
+.app-sec .sec-head{margin-bottom:38px}
+.app-sec .sec-head h2{font-size:clamp(32px,4.6vw,58px);line-height:1.02}
+.app-sec .kick{color:var(--tint)}
+.feats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.feat{grid-column:span 2;padding:30px 28px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.feats.five .feat:nth-child(-n+2){grid-column:span 3}
+.feat .n{display:block;font-size:13.5px;font-weight:600;color:var(--tint);margin-bottom:16px;font-variant-numeric:tabular-nums}
+.feat h3{font-size:22px;letter-spacing:-.03em;line-height:1.15;margin-bottom:10px}
+.feat p{color:#b9bec8;font-size:16px;line-height:1.58}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fact{padding:30px 28px;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.fact h3{font-size:14.5px;font-weight:600;letter-spacing:0;color:var(--tint);margin-bottom:12px}
+.fact p{color:#dfe2e8;font-size:16.5px;line-height:1.58}
+.fine{color:var(--muted);font-size:15px;max-width:72ch;margin-top:26px;line-height:1.55}
+.app-cta .cta-band{margin:0;padding:76px 40px;background:radial-gradient(700px 360px at 50% 120%,var(--tone-b),transparent 70%),var(--card)}
+.app-cta .cta-band::before{background:conic-gradient(from 0deg,transparent 0 70%,var(--tone-b) 80%,transparent 90%)}
+.app-cta .cta-band::after{background:radial-gradient(700px 360px at 50% 120%,var(--tone-a),transparent 70%),var(--card)}
+.app-cta .cta-band h2{font-size:clamp(34px,5vw,64px);max-width:16ch;line-height:1}
+.app-cta .cta-band p{max-width:52ch;margin:20px auto 30px;font-size:17.5px}
+.app-cta .cta-band img{width:84px;height:84px;border-radius:19px;margin:0 auto 26px;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.app-links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-size:15.5px;color:var(--muted)}
+.app-links a{padding:6px 0}
+.more-h{font-size:clamp(24px,3vw,34px);margin-bottom:22px}
+.more-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.more-apps a{display:flex;align-items:center;gap:13px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:18px;background:var(--card);font-weight:600;font-size:15.5px;line-height:1.25;transition:border-color .2s}
+.more-apps a:hover{border-color:var(--line-2)}
+.more-apps img{width:48px;height:48px;border-radius:11px;flex:none}
+@media(max-width:1020px){
+  .app-head{grid-template-columns:1fr;gap:28px}
+  .app-art{order:-1;padding:0;width:max-content}
+  .app-art::before{inset:-30%}
+  .app-icon{width:120px}
+  .feat,.feats.five .feat:nth-child(-n+2){grid-column:span 3}
+  .feats.five .feat:last-child{grid-column:span 6}
+  .facts{grid-template-columns:1fr}
+  .more-apps{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+  .app-hero{padding:104px 0 48px}
+  .app-hero .lead{margin:20px 0 26px}
+  .app-hero .hero-cta .btn{width:100%}
+  .app-sec{padding:60px 0}
+  .feats{grid-template-columns:1fr}
+  .feat,.feats.five .feat:nth-child(-n+2),.feats.five .feat:last-child{grid-column:auto;padding:26px 22px}
+  .fact{padding:26px 22px}
+  .app-cta .cta-band{padding:56px 22px}
+  .app-cta .cta-band .btn{width:100%}
+  .more-apps{gap:10px}
+  .more-apps a{padding:8px 10px 8px 8px;gap:10px;font-size:14.5px;border-radius:15px}
+  .more-apps img{width:40px;height:40px;border-radius:9px}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Hive Diary: Beekeeping Log",
+ "alternateName": "Hive Diary",
+ "description": "Write up each hive inspection in a minute and tally your honey.",
+ "url": "https://shipitstudio.co.uk/hivediary",
+ "image": "https://shipitstudio.co.uk/assets/apps/hive-diary-512.png",
+ "operatingSystem": "iOS",
+ "applicationCategory": "Productivity",
+ "downloadUrl": "https://apps.apple.com/gb/app/id6851057304",
+ "installUrl": "https://apps.apple.com/gb/app/id6851057304",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "GBP",
+  "description": "Free to download. The free version keeps up to 2 hives with every feature. An optional one-off in-app purchase removes the limit. No subscription."
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Ship It Studio",
+  "legalName": "Keelson Holdings Ltd",
+  "url": "https://shipitstudio.co.uk/"
+ }
+}
+</script>
+</head>
+<body>
+<header class="nav"><div class="nav-in">
+  <a class="brand" href="/"><span class="dot"></span>Ship It Studio</a>
+  <nav class="nav-links">
+    <a href="/work.html">Work</a>
+    <a href="/services.html">Services</a>
+    <a href="/pricing.html">Pricing</a>
+    <a href="/contact.html">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <a class="btn btn-ghost" data-install style="display:none">Install app</a>
+    <a class="btn btn-primary" data-wa href="https://wa.me/447926186207?text=Hi%20Ship%20It%20Studio%20%E2%80%94%20I'd%20like%20a%20website." target="_blank" rel="noopener">WhatsApp us</a>
+  </div>
+  <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></header>
+<div class="mobile-menu">
+  <a href="/work.html">Work</a><a href="/services.html">Services</a><a href="/pricing.html">Pricing</a><a href="/contact.html">Contact</a>
+  <a data-wa href="https://wa.me/447926186207?text=Hi%20Ship%20It%20Studio%20%E2%80%94%20I'd%20like%20a%20website." target="_blank" rel="noopener" class="accent">WhatsApp us →</a>
+</div>
+
+<main>
+<section class="hero app-hero"><div class="wrap">
+  <a class="back" href="/apps"><span aria-hidden="true">←</span> All our iPhone apps</a>
+  <div class="app-head">
+    <div>
+      <span class="eyebrow"><span class="d"></span>For iPhone and iPad. On the App Store now.</span>
+      <h1>Hive Diary</h1>
+      <p class="app-sub">Write up each hive inspection in a minute and tally your honey.</p>
+      <p class="lead">Hive Diary is a small, private record book for hobby beekeepers. Write up each inspection while you are still at the hive, and see at a glance what needs doing next.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="https://apps.apple.com/gb/app/id6851057304" target="_blank" rel="noopener">Get it on the App Store</a>
+        <a class="btn btn-ghost btn-lg" href="#features">See what it does</a>
+      </div>
+      <p class="hero-note">The free version keeps up to 2 hives with every feature. A one-off purchase removes the limit. No subscription.</p>
+    </div>
+    <div class="app-art"><img class="app-icon" src="/assets/apps/hive-diary-512.webp" width="512" height="512" alt="Hive Diary app icon" fetchpriority="high"></div>
+  </div>
+</div></section>
+
+<section class="app-sec" id="features"><div class="wrap">
+  <div class="sec-head"><span class="kick">What it does</span><h2>Hive Diary, feature by feature</h2></div>
+  <div class="feats">
+    <div class="feat"><span class="n" aria-hidden="true">01</span><h3>Inspections</h3><p>For each visit record the date, the weather, whether you saw the queen, eggs or queen cells, the brood pattern, temperament and stores, frames of bees and brood, supers on, your varroa count, any treatment you gave with the withdrawal end date from its label, feeding, notes, and the next action with a due date.</p></div>
+    <div class="feat"><span class="n" aria-hidden="true">02</span><h3>Hives and apiaries</h3><p>Keep each hive under the apiary it stands in, with its kind, its notes and its queen. Every inspection and honey harvest for a hive is in one list, newest first.</p></div>
+    <div class="feat"><span class="n" aria-hidden="true">03</span><h3>Due list</h3><p>One list of what needs attention: next actions you have not ticked off, withdrawal periods still running, and hives that have gone longer than your chosen number of days without an inspection. Switch the inspection reminder off for the winter. Optional reminders on the morning a next action or a withdrawal date falls due are off until you switch them on.</p></div>
+    <div class="feat"><span class="n" aria-hidden="true">04</span><h3>Honey harvests</h3><p>Log each harvest by weight, in kilograms or pounds, with totals for every hive and every year.</p></div>
+    <div class="feat"><span class="n" aria-hidden="true">05</span><h3>Queen record</h3><p>Note the year each queen was raised and where she came from. The app shows her marking colour from the international year colour code.</p></div>
+    <div class="feat"><span class="n" aria-hidden="true">06</span><h3>Export and print</h3><p>Export your inspections and harvests as CSV files for a spreadsheet, and share or print a record card for any hive as a PDF. You choose where each file goes from the usual share sheet.</p></div>
+  </div>
+</div></section>
+
+<section class="app-sec sec-alt"><div class="wrap">
+  <div class="sec-head"><span class="kick">Good to know</span><h2>Who it is for and what it costs</h2></div>
+  <div class="facts">
+    <div class="fact"><h3>Who it is for</h3><p>Hobby beekeepers who want to write up each inspection while they are still at the hive.</p></div>
+    <div class="fact"><h3>What it costs</h3><p>The free version keeps up to 2 hives with every feature. A single one-off purchase removes the limit. There is no subscription. The price is shown in the app before you buy.</p></div>
+    <div class="fact"><h3>Private by design</h3><p>There are no accounts, no analytics and no internet connections. Your records stay on your device and are never sent anywhere by the app.</p></div>
+  </div>
+  <p class="fine">Hive Diary is a record-keeping tool. It keeps what you write down and does not give beekeeping, veterinary or medicines advice.</p>
+</div></section>
+
+<section class="app-sec app-cta"><div class="wrap">
+  <div class="cta-band">
+    <img src="/assets/apps/hive-diary.webp" width="168" height="168" alt="" loading="lazy" decoding="async">
+    <h2>Hive Diary is on the App Store</h2>
+    <p>The free version keeps up to 2 hives with every feature. A one-off purchase removes the limit. No subscription.</p>
+    <a class="btn btn-primary btn-lg" href="https://apps.apple.com/gb/app/id6851057304" target="_blank" rel="noopener">Get it on the App Store</a>
+  </div>
+  <p class="app-links"><a class="accent" href="/hivediary/privacy">Hive Diary privacy policy</a><a class="accent" href="/apps">All our iPhone apps</a><a class="accent" href="mailto:info@shipitstudio.co.uk">info@shipitstudio.co.uk</a></p>
+  <p class="fine" style="margin-top:14px">Hive Diary is published by Keelson Holdings Ltd, trading as Ship It Studio.</p>
+</div></section>
+
+<section class="app-sec sec-alt"><div class="wrap">
+  <h2 class="more-h">More apps from Ship It Studio</h2>
+  <div class="more-apps">
+    <a href="/versebyheart"><img src="/assets/apps/verse-by-heart.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Verse by Heart</a>
+    <a href="/byheart"><img src="/assets/apps/by-heart.webp" width="96" height="96" alt="" loading="lazy" decoding="async">By Heart</a>
+    <a href="/findsbook"><img src="/assets/apps/finds-book.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Finds Book</a>
+    <a href="/loftbook"><img src="/assets/apps/loft-book.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Loft Book</a>
+    <a href="/rotamaker"><img src="/assets/apps/rota-maker.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Rota Maker</a>
+    <a href="/lodgedesk"><img src="/assets/apps/lodge-desk.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Lodge Desk</a>
+    <a href="/gridlight"><img src="/assets/apps/gridlight.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Gridlight</a>
+    <a href="/wintermerge"><img src="/assets/apps/winter-merge.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Winter Merge</a>
+  </div>
+  <div style="margin-top:28px"><a class="btn btn-ghost" href="/apps">See all our iPhone apps</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div style="max-width:300px"><a class="brand" href="/"><span class="dot"></span>Ship It Studio</a>
+      <p style="color:var(--muted);margin-top:14px;font-size:15px">Fast, high-converting websites, built in Hampshire and live in days.</p></div>
+    <div class="foot-links">
+      <div class="foot-col"><h4>Studio</h4><a href="/work.html">Work</a><a href="/services.html">Services</a><a href="/pricing.html">Pricing</a><a href="/addons.html">Add-ons</a><a href="/referral.html">Refer &amp; earn</a></div>
+      <div class="foot-col"><h4>Also from the studio</h4>
+        <a href="/apps">Our iPhone apps</a><a href="/offload">Offload: admin on autopilot</a><a href="/sales-chaser">Sales Chaser: quote chasing</a></div>
+      <div class="foot-col"><h4>Get in touch</h4><a href="/contact.html">Contact</a><a data-wa href="https://wa.me/447926186207?text=Hi%20Ship%20It%20Studio%20%E2%80%94%20I'd%20like%20a%20website." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:info@shipitstudio.co.uk">Email</a><a href="/privacy.html">Privacy notice</a></div>
+    </div>
+  </div>
+  <div class="foot-bottom"><span>© <span id="yr"></span> Ship It Studio</span><span>shipitstudio.co.uk</span></div>
+  <div class="foot-legal" style="margin-top:14px;color:var(--muted);font-size:12.5px;line-height:1.5">Ship It Studio is a trading name of Keelson Holdings Ltd, registered in England and Wales, company number 17359226. Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ. <a class="accent" href="/privacy.html">Privacy notice</a></div>
+</div></footer>
+</body>
+</html>
